@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЯСНО. — стоматология </title>
+  <style>
+    :root {
+      --blue: #0a84ff;
+      --blue-deep: #0057d8;
+      --sky: #eaf4ff;
+      --white: #ffffff;
+      --ink: #0c1b2a;
+      --dim: #5a6b7d;
+      --line: #0a84ff26;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    section { padding: 90px 6vw; }
+
+    
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--sky);
+      border-bottom: 2px solid var(--blue);
+      padding: 14px 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 2px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand i { font-style: normal; color: var(--blue); }
+    nav.desk { display: flex; gap: 26px; }
+    nav.desk a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15px;
+      position: relative;
+    }
+    nav.desk a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 0; height: 3px;
+      background: var(--blue);
+      transition: .25s;
+      border-radius: 2px;
+    }
+    nav.desk a:hover::after { width: 100%; }
+    .cta {
+      background: var(--blue);
+      color: #fff;
+      padding: 11px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 6px 18px rgba(10, 132, 255, .35);
+      transition: .25s;
+      white-space: nowrap;
+    }
+    .cta:hover { background: var(--blue-deep); transform: translateY(-2px); }
+    .burger {
+      display: none;
+      background: none;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      width: 42px; height: 38px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 100%);
+      color: #fff;
+      padding: 0 0 140px;
+      clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      right: -8vw; top: -12vh;
+      width: 44vw; height: 44vw;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .08);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: 6vw; bottom: -6vw;
+      width: 26vw; height: 26vw;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, .35);
+      animation: spin 40s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero__in {
+      max-width: 640px;
+      padding: 110px 0 0;
+      position: relative;
+      z-index: 2;
+    }
+    .hero__tag {
+      display: inline-block;
+      background: #fff;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 20px;
+      margin-bottom: 26px;
+    }
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 84px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -.01em;
+    }
+    .hero h1 u {
+      text-decoration: none;
+      position: relative;
+      white-space: nowrap;
+    }
+    .hero h1 u::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 6px;
+      height: 12px;
+      background: rgba(255, 255, 255, .35);
+      z-index: -1;
+      border-radius: 6px;
+    }
+    .hero p {
+      font-size: 19px;
+      margin: 26px 0 38px;
+      color: #eaf4ff;
+      max-width: 480px;
+    }
+    .hero__btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-w {
+      background: #fff;
+      color: var(--blue-deep);
+      padding: 15px 38px;
+      border-radius: 30px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 15px;
+      transition: .25s;
+    }
+    .btn-w:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0, 0, 0, .18); }
+    .btn-o {
+      border: 2px solid rgba(255, 255, 255, .7);
+      color: #fff;
+      padding: 15px 38px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      transition: .25s;
+    }
+    .btn-o:hover { background: rgba(255, 255, 255, .15); }
+
+   
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      max-width: 1100px;
+      margin: -60px auto 0;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(10, 60, 120, .16);
+      position: relative;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .stat {
+      padding: 34px 20px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+    .stat:last-child { border-right: none; }
+    .stat b {
+      display: block;
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1;
+    }
+    .stat span {
+      font-size: 13px;
+      color: var(--dim);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    
+    .sec-head { max-width: 1100px; margin: 0 auto 46px; }
+    .sec-head small {
+      color: var(--blue);
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .sec-head h2 {
+      font-size: clamp(30px, 4.6vw, 48px);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-top: 8px;
+    }
+
+    
+    .serv-list { max-width: 1100px; margin: 0 auto; }
+    .serv {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: 30px 10px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: .22s;
+    }
+    .serv:hover { background: var(--sky); padding-left: 26px; }
+    .serv .n {
+      font-size: 46px;
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--blue);
+      transition: .22s;
+    }
+    .serv:hover .n { color: var(--blue); }
+    .serv h3 { font-size: 21px; font-weight: 800; }
+    .serv p { font-size: 14px; color: var(--dim); margin-top: 3px; }
+    .serv .from {
+      font-weight: 800;
+      color: var(--blue);
+      white-space: nowrap;
+      font-size: 18px;
+    }
+    .serv .from small {
+      display: block;
+      font-size: 11px;
+      color: var(--dim);
+      font-weight: 400;
+      text-align: right;
+    }
+
+    
+    .pricing { background: var(--sky); }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+    .tabs button {
+      padding: 12px 28px;
+      border: 2px solid var(--blue);
+      background: transparent;
+      color: var(--blue);
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .22s;
+    }
+    .tabs button.on,
+    .tabs button:hover { background: var(--blue); color: #fff; box-shadow: 0 8px 20px rgba(10, 132, 255, .35); }
+    .price-panel { display: none; max-width: 760px; margin: 0 auto; background: #fff; border-radius: 18px; padding: 12px 34px; box-shadow: 0 14px 40px rgba(10, 60, 120, .12); }
+    .price-panel.on { display: block; animation: fadeUp .35s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
+    .p-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 16px;
+    }
+    .p-row:last-child { border-bottom: none; }
+    .p-row .dots { flex: 1; border-bottom: 2px dotted #0a84ff55; transform: translateY(-4px); }
+    .p-row .p { font-weight: 800; color: var(--blue-deep); white-space: nowrap; }
+    .p-note { text-align: center; color: var(--dim); font-size: 13px; margin-top: 22px; }
+
+   
+    .docs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .doc {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(10, 60, 120, .12);
+      transition: .25s;
+    }
+    .doc:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(10, 132, 255, .25); }
+    .doc .ava {
+      height: 220px;
+      background: linear-gradient(160deg, var(--blue), var(--blue-deep));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 64px;
+      font-weight: 800;
+    }
+    .doc .ava span { opacity: .9; }
+    .doc .body { padding: 20px 22px 24px; }
+    .doc h3 { font-size: 19px; }
+    .doc .role { color: var(--blue); font-size: 13px; font-weight: 700; letter-spacing: 1px; margin: 4px 0 10px; }
+    .doc p { font-size: 14px; color: var(--dim); }
+
+    
+    .reviews { background: linear-gradient(135deg, var(--blue-deep), var(--blue)); color: #fff; }
+    .reviews .sec-head h2 { color: #fff; }
+    .reviews .sec-head small { color: #bfe0ff; }
+    .slider { max-width: 720px; margin: 0 auto; text-align: center; position: relative; }
+    .slide { display: none; padding: 0 10px; }
+    .slide.on { display: block; animation: fadeUp .4s ease; }
+    .slide .quote {
+      font-size: clamp(19px, 2.6vw, 26px);
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+    .slide .who { font-weight: 800; letter-spacing: 1px; }
+    .slide .stars { color: #ffd54a; letter-spacing: 3px; margin-top: 6px; }
+    .s-nav { display: flex; gap: 12px; justify-content: center; margin-top: 30px; }
+    .s-nav button {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, .6);
+      background: transparent;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: .22s;
+    }
+    .s-nav button:hover { background: #fff; color: var(--blue-deep); }
+
+    
+    .book-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .book-info h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin-bottom: 14px; }
+    .book-info h2 i { font-style: normal; color: var(--blue); }
+    .book-info p { color: var(--dim); margin-bottom: 26px; }
+    .book-info ul { list-style: none; }
+    .book-info li { padding: 8px 0; font-size: 15px; }
+    .book-info li::before { content: "✓  "; color: var(--blue); font-weight: 800; }
+    form.bf { background: var(--sky); border-radius: 20px; padding: 36px; display: grid; gap: 18px; }
+    .bf label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); font-weight: 700; }
+    .bf input, .bf select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      font-size: 16px;
+      background: #fff;
+      outline: none;
+      transition: .2s;
+      font-family: inherit;
+    }
+    .bf input:focus, .bf select:focus { border-color: var(--blue); }
+    .bf input.err { border-color: #ff4d4d; }
+    .bf .hint { font-size: 12px; color: #ff4d4d; display: none; }
+    .bf .hint.show { display: block; }
+    .bf button {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .25s;
+    }
+    .bf button:hover { background: var(--blue-deep); }
+    .bf .ok { display: none; text-align: center; color: var(--blue-deep); font-weight: 800; padding: 12px; }
+    .bf .ok.show { display: block; animation: fadeUp .4s ease; }
+
+    
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 44px;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+    .contact .addr h3 { font-size: 22px; margin-bottom: 8px; }
+    .contact .addr p { color: var(--dim); font-size: 15px; }
+    .contact .tel {
+      font-size: clamp(24px, 3.4vw, 38px);
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 4px solid var(--blue);
+      transition: .2s;
+    }
+    .contact .tel:hover { color: var(--blue); }
+
+    footer {
+      background: var(--ink);
+      color: #9fb3c8;
+      text-align: center;
+      padding: 22px;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+    footer b { color: #fff; letter-spacing: 3px; }
+    footer i { font-style: normal; color: var(--blue); }
+
+   
+    nav.mob {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, .97);
+      z-index: 50;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+    nav.mob.open { display: flex; }
+    nav.mob a { font-size: 24px; font-weight: 800; color: var(--ink); text-decoration: none; }
+    nav.mob a:hover { color: var(--blue); }
+    nav.mob .close { position: absolute; top: 24px; right: 24px; font-size: 30px; background: none; border: none; cursor: pointer; color: var(--ink); }
+
+    
+    .reveal { opacity: 0; transform: translateY(30px); transition: .6s ease; }
+    .reveal.vis { opacity: 1; transform: none; }
+
+    
+    .messengers {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: .6s ease;
+    }
+    .messengers.show { opacity: 1; transform: none; }
+    .ms-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px rgba(10, 60, 120, .3);
+      transition: .25s;
+      position: relative;
+    }
+    .ms-btn:hover { transform: scale(1.12); }
+    .ms-btn svg { width: 28px; height: 28px; fill: #fff; }
+    .ms-btn--tg { background: #27a7e7; }
+    .ms-btn--wa { background: #25d366; }
+    .ms-btn--call { background: var(--blue); animation: ring 2.5s ease infinite; }
+    @keyframes ring {
+      0%, 100% { box-shadow: 0 8px 22px rgba(10, 60, 120, .3); }
+      50%      { box-shadow: 0 8px 22px rgba(10, 60, 120, .3), 0 0 0 12px rgba(10, 132, 255, .12); }
+    }
+    .ms-btn .tip {
+      position: absolute;
+      right: 68px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+    }
+    .ms-btn:hover .tip { opacity: 1; }
+    .messengers .ms-btn:nth-child(1) { transition-delay: .3s; }
+    .messengers .ms-btn:nth-child(2) { transition-delay: .2s; }
+    .messengers .ms-btn:nth-child(3) { transition-delay: .1s; }
+
+    @media (max-width: 600px) {
+      .messengers { right: 14px; bottom: 14px; }
+      .ms-btn { width: 50px; height: 50px; }
+      .ms-btn .tip { display: none; }
+    }
+    @media (max-width: 840px) {
+      nav.desk { display: none; }
+      .burger { display: block; }
+      .hero { clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+      .stats { grid-template-columns: 1fr 1fr; margin-top: -40px; }
+      .stat { border-bottom: 1px solid var(--line); }
+      .stat:nth-child(2n) { border-right: none; }
+      .serv { grid-template-columns: 1fr; gap: 8px; }
+      .serv .from small { text-align: left; }
+      .book-wrap { grid-template-columns: 1fr; }
+      .contact .tel { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="#top">ЯСНО<i>.</i></a>
+    <nav class="desk">
+      <a href="#services">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#docs">Врачи</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#book" class="cta">Записаться</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </header>
+
+  <nav class="mob" id="mobNav">
+    <button class="close" id="mobClose" aria-label="Закрыть">✕</button>
+    <a href="#services">Услуги</a>
+    <a href="#prices">Цены</a>
+    <a href="#docs">Врачи</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+
+ 
+  <section class="hero" id="top" style="padding:0;">
+    <div style="padding: 0 6vw;">
+      <div class="hero__in">
+        <div class="hero__tag">стоматология · Челябинск</div>
+        <h1>Здоровые зубы —<br><u>это ясно</u> без слов</h1>
+        <p>Лечим бережно, объясняем просто, показываем всё на экране.
+           Никаких «вдруг» и скрытых доплат — план лечения и его цена известны до первого касания.</p>
+        <div class="hero__btns">
+          <a href="#book" class="btn-w">Записаться на приём</a>
+          <a href="#prices" class="btn-o">Смотреть цены</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="stats">
+    <div class="stat"><b data-count="12">0</b><span>лет практики</span></div>
+    <div class="stat"><b data-count="9400">0</b><span>вылеченных пациентов</span></div>
+    <div class="stat"><b data-count="24">0</b><span>часов ответа на заявку</span></div>
+    <div class="stat"><b data-count="97">0</b><span>% возвращаются снова</span></div>
+  </div>
+
+  
+  <section id="services">
+    <div class="sec-head reveal">
+      <small>01 — услуги</small>
+      <h2>Что мы делаем каждый день</h2>
+    </div>
+    <div class="serv-list">
+      <div class="serv reveal" onclick="location.href='#book'">
+        <span class="n">01</span>
+        <div>
+          <h3>Лечение кариеса</h3>
+          <p>под микроскопом, с изоляцией и гарантией на пломбу 2 года</p>
+        </div>
+        <span class="from">от 3 500 ₽<small>за зуб</small></span>
+      </div>
+      <div class="serv reveal" onclick="location.href='#book'">
+        <span class="n">02</span>
+        <div>
+          <h3>Имплантация</h3>
+          <p>по цифровому шаблону: видно результат до начала лечения</p>
+        </div>
+        <span class="from">от 45 000 ₽<small>под ключ</small></span>
+      </div>
+      <div class="serv reveal" onclick="location.href='#book'">
+        <span class="n">03</span>
+        <div>
+          <h3>Профгигиена</h3>
+          <p>ультразвук + Air Flow + полировка, 60 минут полного комфорта</p>
+        </div>
+        <span class="from">от 4 200 ₽<small>комплекс</small></span>
+      </div>
+      <div class="serv reveal" onclick="location.href='#book'">
+        <span class="n">04</span>
+        <div>
+          <h3>Ортодонтия</h3>
+          <p>элайнеры и брекеты: расчёт срока и стоимости на первой встрече</p>
+        </div>
+        <span class="from">от 90 000 ₽<small>курс</small></span>
+      </div>
+      <div class="serv reveal" onclick="location.href='#book'">
+        <span class="n">05</span>
+        <div>
+          <h3>Детская стоматология</h3>
+          <p>адаптационный приём: знакомим ребёнка с креслом без страха</p>
+        </div>
+        <span class="from">от 2 200 ₽<small>за визит</small></span>
+      </div>
+      <div class="serv reveal" onclick="location.href='#book'">
+        <span class="n">06</span>
+        <div>
+          <h3>Отбеливание</h3>
+          <p>клиническое, до 8 тонов, с защитой эмали и домашними каппами</p>
+        </div>
+        <span class="from">от 18 000 ₽<small>курс</small></span>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="pricing" id="prices">
+    <div class="sec-head reveal" style="text-align:center;">
+      <small>02 — прайс</small>
+      <h2>Цены без мелкого шрифта</h2>
+    </div>
+    <div class="tabs reveal">
+      <button class="on" data-tab="t1">Терапия</button>
+      <button data-tab="t2">Хирургия</button>
+      <button data-tab="t3">Ортодонтия</button>
+      <button data-tab="t4">Гигиена</button>
+    </div>
+
+    <div class="price-panel on" id="t1">
+      <div class="p-row"><span>Консультация + план лечения</span><span class="dots"></span><span class="p">бесплатно</span></div>
+      <div class="p-row"><span>Лечение кариеса</span><span class="dots"></span><span class="p">от 3 500 ₽</span></div>
+      <div class="p-row"><span>Лечение глубокого кариеса (пульпит)</span><span class="dots"></span><span class="p">от 7 900 ₽</span></div>
+      <div class="p-row"><span>Керамическая вкладка</span><span class="dots"></span><span class="p">от 14 000 ₽</span></div>
+      <div class="p-row"><span>Коронка из диоксида циркония</span><span class="dots"></span><span class="p">от 19 500 ₽</span></div>
+    </div>
+    <div class="price-panel" id="t2">
+      <div class="p-row"><span>Удаление зуба (простое)</span><span class="dots"></span><span class="p">от 2 800 ₽</span></div>
+      <div class="p-row"><span>Удаление зуба мудрости</span><span class="dots"></span><span class="p">от 6 500 ₽</span></div>
+      <div class="p-row"><span>Имплантация «под ключ»</span><span class="dots"></span><span class="p">от 45 000 ₽</span></div>
+      <div class="p-row"><span>Костная пластика</span><span class="dots"></span><span class="p">от 21 000 ₽</span></div>
+    </div>
+    <div class="price-panel" id="t3">
+      <div class="p-row"><span>Диагностика прикуса (ТРГ-анализ)</span><span class="dots"></span><span class="p">3 500 ₽</span></div>
+      <div class="p-row"><span>Брекет-система (металл), курс</span><span class="dots"></span><span class="p">от 90 000 ₽</span></div>
+      <div class="p-row"><span>Элайнеры, полный курс</span><span class="dots"></span><span class="p">от 180 000 ₽</span></div>
+      <div class="p-row"><span>Ретейнер</span><span class="dots"></span><span class="p">от 6 000 ₽</span></div>
+    </div>
+    <div class="price-panel" id="t4">
+      <div class="p-row"><span>Профессиональная гигиена, комплекс</span><span class="dots"></span><span class="p">4 200 ₽</span></div>
+      <div class="p-row"><span>Отбеливание клиническое</span><span class="dots"></span><span class="p">от 18 000 ₽</span></div>
+      <div class="p-row"><span>Герметизация фиссур (1 зуб)</span><span class="dots"></span><span class="p">1 800 ₽</span></div>
+      <div class="p-row"><span>Фторирование</span><span class="dots"></span><span class="p">1 200 ₽</span></div>
+    </div>
+    <p class="p-note">Цены — «от», итоговая смета фиксируется на консультации и не меняется в процессе лечения.</p>
+  </section>
+
+  
+  <section id="docs">
+    <div class="sec-head reveal">
+      <small>03 — команда</small>
+      <h2>Врачи, которым доверяют</h2>
+    </div>
+    <div class="docs">
+      <div class="doc reveal">
+        <div class="ava"><span>ЕК</span></div>
+        <div class="body">
+          <h3>Елена Ковалёва</h3>
+          <div class="role">главный врач · терапевт</div>
+          <p>Стаж 14 лет. Специалист по лечению под микроскопом и сложной реставрации.</p>
+        </div>
+      </div>
+      <div class="doc reveal">
+        <div class="ava"><span>ДМ</span></div>
+        <div class="body">
+          <h3>Дмитрий Мальцев</h3>
+          <div class="role">имплантолог · хирург</div>
+          <p>Стаж 11 лет. Более 800 установленных имплантов, цифровой протокол планирования.</p>
+        </div>
+      </div>
+      <div class="doc reveal">
+        <div class="ava"><span>АС</span></div>
+        <div class="body">
+          <h3>Анна Соколова</h3>
+          <div class="role">ортодонт · детский врач</div>
+          <p>Стаж 8 лет. Работает с элайнерами и детьми: первый визит всегда «просто знакомство».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="reviews" id="reviews">
+    <div class="sec-head reveal" style="text-align:center;">
+      <small>04 — отзывы</small>
+      <h2>Говорят наши пациенты</h2>
+    </div>
+    <div class="slider">
+      <div class="slide on">
+        <p class="quote">«Впервые на приёме мне всё показали на экране — где кариес и почему так лечим. Цена совпала до рубля со сметой. Так и должно быть везде.»</p>
+        <div class="who">— Игорь</div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="slide">
+        <p class="quote">«Дочь боялась стоматологов до слёз. После адаптационного приёма у Анны Сергеевны сама садится в кресло. Это чудо какое-то.»</p>
+        <div class="who">— Ольга</div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="slide">
+        <p class="quote">«Ставил два импланта. Ни разу не было "а тут ещё доплатите". Всё по плану, зажило идеально, кушаю как в двадцать.»</p>
+        <div class="who">— Сергей</div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="s-nav">
+        <button id="prev" aria-label="Назад">←</button>
+        <button id="next" aria-label="Вперёд">→</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="book">
+    <div class="book-wrap">
+      <div class="book-info reveal">
+        <h2>Запишитесь <i>за минуту</i></h2>
+        <p>Оставьте контакты — администратор перезвонит в течение часа в рабочее время и подберёт удобное окно.</p>
+        <ul>
+          <li>Первая консультация — бесплатно</li>
+          <li>Смета лечения фиксируется письменно</li>
+          <li>Работаем по ДМС и в рассрочку</li>
+          <li>Приём по записи — без очередей</li>
+        </ul>
+      </div>
+      <form class="bf reveal" id="bookForm" novalidate>
+        <div>
+          <label for="f-name">Имя</label>
+          <input id="f-name" type="text" placeholder="Как к вам обращаться" required>
+          <span class="hint" data-for="f-name">Введите имя</span>
+        </div>
+        <div>
+          <label for="f-phone">Телефон</label>
+          <input id="f-phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+          <span class="hint" data-for="f-phone">Введите телефон (минимум 10 цифр)</span>
+        </div>
+        <div>
+          <label for="f-serv">Что беспокоит</label>
+          <select id="f-serv">
+            <option>Консультация</option>
+            <option>Лечение кариеса</option>
+            <option>Имплантация</option>
+            <option>Профгигиена / отбеливание</option>
+            <option>Ортодонтия</option>
+            <option>Детский приём</option>
+          </select>
+        </div>
+        <button type="submit">Отправить заявку</button>
+        <div class="ok" id="okMsg">✓ Заявка принята! Перезвоним в течение часа.</div>
+      </form>
+    </div>
+  </section>
+
+  
+  <section id="contacts" style="padding-top:0;">
+    <div class="contact reveal">
+      <div class="addr">
+        <h3>ЯСНО.</h3>
+        <p>г. Челябинск, ул. Красных Орлов, 21<br>первый этаж, вход со стороны парковки</p>
+      </div>
+      <a class="tel" href="tel:+79000000000">+7 (900) 000-00-00</a>
+      <div>
+        <p style="color:var(--dim); font-size:15px;">
+          <b style="color:var(--ink);">пн–пт</b> 8:00 — 20:00<br>
+          <b style="color:var(--ink);">сб</b> 9:00 — 18:00<br>
+          <b style="color:var(--ink);">вс</b> — выходной<br><br>
+          zuby@yasno.clinic
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span><b>ЯСНО<i>.</i></b> · стоматология в Челябинске</span>
+    <span>© 2026 · Имеются противопоказания, необходима консультация специалиста</span>
+  </footer>
+
+  
+  <div class="messengers" id="msBlock">
+    <a class="ms-btn ms-btn--call" href="tel:+79000000000" aria-label="Позвонить">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      <span class="tip">Позвонить</span>
+    </a>
+    <a class="ms-btn ms-btn--wa" href="https://wa.me/79000000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg>
+      <span class="tip">WhatsApp</span>
+    </a>
+    <a class="ms-btn ms-btn--tg" href="https://t.me/имя_вашего_бота" target="_blank" rel="noopener" aria-label="Telegram">
+      <svg viewBox="0 0 24 24"><path d="M21.9 3.4 2.9 10.7c-1.1.4-1.1 1.5 0 1.9l4.7 1.5 1.8 5.6c.3.9 1.2 1 1.8.4l2.6-2.4 4.8 3.5c.8.5 1.7.2 1.9-.8l3-15.4c.3-1.2-.6-2-1.6-1.6zM9.3 13.9l8.5-5.4c.4-.2.7.2.4.5l-6.9 6.3-.3 3-1.7-4.4z"/></svg>
+      <span class="tip">Telegram</span>
+    </a>
+  </div>
+
+  <script>
+    
+    const mobNav = document.getElementById('mobNav');
+    document.getElementById('burger').onclick = () => mobNav.classList.add('open');
+    document.getElementById('mobClose').onclick = () => mobNav.classList.remove('open');
+    mobNav.querySelectorAll('a').forEach(a => a.onclick = () => mobNav.classList.remove('open'));
+
+    
+    document.querySelectorAll('.tabs button').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('on'));
+        document.querySelectorAll('.price-panel').forEach(p => p.classList.remove('on'));
+        btn.classList.add('on');
+        document.getElementById(btn.dataset.tab).classList.add('on');
+      };
+    });
+
+    
+    const slides = document.querySelectorAll('.slide');
+    let cur = 0;
+    function show(i) {
+      slides[cur].classList.remove('on');
+      cur = (i + slides.length) % slides.length;
+      slides[cur].classList.add('on');
+    }
+    document.getElementById('next').onclick = () => show(cur + 1);
+    document.getElementById('prev').onclick = () => show(cur - 1);
+    setInterval(() => show(cur + 1), 6000);
+
+    
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('vis');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    
+    const statIo = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = +el.dataset.count;
+        const t0 = performance.now();
+        (function tick(now) {
+          const k = Math.min((now - t0) / 1400, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))).toLocaleString('ru-RU');
+          if (k < 1) requestAnimationFrame(tick);
+        })(t0);
+        statIo.unobserve(el);
+      });
+    }, { threshold: .5 });
+    document.querySelectorAll('[data-count]').forEach(el => statIo.observe(el));
+
+    
+    const form = document.getElementById('bookForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let valid = true;
+
+      const name = document.getElementById('f-name');
+      const phone = document.getElementById('f-phone');
+
+      function check(input, ok) {
+        const hint = document.querySelector(`.hint[data-for="${input.id}"]`);
+        input.classList.toggle('err', !ok);
+        hint.classList.toggle('show', !ok);
+        if (!ok) valid = false;
+      }
+
+      check(name, name.value.trim().length >= 2);
+      check(phone, phone.value.replace(/\D/g, '').length >= 10);
+
+      if (valid) {
+        form.querySelectorAll('input').forEach(i => i.value = '');
+        document.getElementById('okMsg').classList.add('show');
+        setTimeout(() => document.getElementById('okMsg').classList.remove('show'), 5000);
+      }
+    });
+
+    
+    window.addEventListener('scroll', () => {
+      document.getElementById('msBlock').classList.toggle('show', window.scrollY > 300);
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
+
+
+
